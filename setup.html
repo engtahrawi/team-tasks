@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'">
+<title>إعداد مهام الفريق</title>
+<link rel="icon" href="icon.svg">
+<style>
+body{margin:0;background:#F8F4F1;color:#2A1C26;font:17px/1.8 system-ui,-apple-system,Roboto,"Noto Sans Arabic",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:27px;line-height:1.4;margin:0 0 4px}
+h2{font-size:20px;margin:36px 0 6px}
+p,ol{margin:6px 0}ol{padding-inline-start:26px}li{margin:6px 0}
+b,code{direction:ltr;unicode-bidi:isolate}
+code{background:#EFE3EA;border-radius:6px;padding:1px 7px;font-size:15px}
+a{color:#5B2A4E;font-weight:700}
+button{font:inherit;font-weight:700;background:#5B2A4E;color:#fff;border:0;border-radius:14px;min-height:52px;padding:8px 22px;margin:10px 0;cursor:pointer;width:100%}
+button:focus-visible{outline:3px solid #C99ABB;outline-offset:2px}
+.n{color:#75636F;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>إعداد مهام الفريق</h1>
+<p class="n">مرة واحدة فقط، والأسهل من الكمبيوتر. قد تختلف أسماء الأزرار قليلاً.</p>
+
+<h2>1. مشروع جديد</h2>
+<ol>
+<li>افتح <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a> واضغط <b>New project</b>. لا تستخدم مشروع SaveMind.</li>
+<li>أي اسم يكفي. اترك <b>Enable Data API</b> مفعّلاً، واضغط <b>Create new project</b> وانتظر حتى يجهز.</li>
+</ol>
+
+<h2>2. قاعدة البيانات</h2>
+<button data-file="setup/setup.sql">نسخ كود قاعدة البيانات</button>
+<ol>
+<li>من القائمة افتح <b>SQL Editor</b>، والصق الكود، واضغط <b>Run</b>.</li>
+<li>يظهر في الأسفل <b>مفتاح المدير</b> ويبدأ بـ <code>tm_</code>. انسخه إلى هاتفك ولا ترسله لأحد.</li>
+</ol>
+
+<h2>3. الخدمة</h2>
+<button data-file="setup/tasks.ts">نسخ كود الخدمة</button>
+<ol>
+<li>افتح <b>Edge Functions</b> ثم <b>Deploy a new function</b> ثم <b>Via Editor</b>.</li>
+<li>امسح الكود الموجود والصق المنسوخ. اجعل اسم الخدمة <code>tasks</code> بالضبط، ثم <b>Deploy function</b>.</li>
+<li>افتح الخدمة، ثم تبويب <b>Settings</b>، وأوقف <b>Verify JWT</b> واحفظ. بدون هذه الخطوة لن يعمل شيء. الحماية هنا بمفاتيح الخدمة نفسها.</li>
+</ol>
+
+<h2>4. التطبيق</h2>
+<ol>
+<li>في تطبيق «تفريغ»: الإعدادات، ثم «مهام الفريق».</li>
+<li>الصق رابط المشروع، مثل <code>https://abcd.supabase.co</code>، ومفتاح المدير، واضغط «حفظ وربط».</li>
+<li>اضغط «نسخ رابط موصل كلود».</li>
+</ol>
+
+<h2>5. موصل كلود</h2>
+<ol>
+<li>افتح <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">موصلات كلود</a> وأضف <b>Custom connector</b>.</li>
+<li>الاسم: <code>مهام الفريق</code>. الرابط: الذي نسخته من التطبيق.</li>
+<li>أول مرة يستخدمه كلود سيطلب موافقتك. اختر السماح دائماً حتى لا يسأل كل مرة.</li>
+</ol>
+
+<h2>6. الفريق</h2>
+<p>في التطبيق افتح «الفريق»، وأضف كل شخص باسمه كما تنطقه في التسجيل، ثم سجّل أول مهام.</p>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
